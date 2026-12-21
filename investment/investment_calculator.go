@@ -1,4 +1,4 @@
-package main
+package investment
 
 import (
 	"fmt"
@@ -7,7 +7,7 @@ import (
 
 const inflationRate = 7.0
 
-func main() {
+func Calculate() {
 	var investmentAmount float64
 	var years float64
 	expectedReturnRate := 5.5
