@@ -6,9 +6,18 @@ import (
 )
 
 func main() {
-	investmentAmount, years := 1000.0, 10.0
+	const inflationRate = 7.0
+	var investmentAmount float64
+	var years float64
 	expectedReturnRate := 5.5
 
+	fmt.Print("Enter the investment amount: ")
+	fmt.Scan(&investmentAmount)
+
+	fmt.Print("Years: ")
+	fmt.Scan(&years)
 	futureValue := investmentAmount * math.Pow(1+expectedReturnRate/100, years)
-	fmt.Print(futureValue)
+	futureRealValue := futureValue / math.Pow(1+inflationRate/100, years)
+	fmt.Println(futureValue)
+	fmt.Println(futureRealValue)
 }
