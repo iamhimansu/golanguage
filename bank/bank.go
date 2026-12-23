@@ -1,17 +1,43 @@
 package main
 
-import "fmt"
+import (
+	"errors"
+	"fmt"
+	"os"
+	"strconv"
+)
+
+var balanceFile = "balance.txt"
+
+func readFromFile() (float64, error) {
+	balance, err := os.ReadFile(balanceFile)
+	if err != nil {
+		return 1000, errors.New("Unable to read balance file")
+	}
+	balanceText := string(balance)
+	balanceFloat, err := strconv.ParseFloat(balanceText, 64)
+	if err != nil {
+		return 1000, errors.New("Unable to parse the stored balance.")
+	}
+	return balanceFloat, nil
+}
+
+func updateBalance(amount float64) {
+	amountString := fmt.Sprint(amount)
+	os.WriteFile("balance.txt", []byte(amountString), 0644)
+}
 
 func main() {
 	fmt.Println("Welcome to Go Bank!")
-	var accountBalance float64 = 1000.00
+	var accountBalance, err = readFromFile()
+	if err != nil {
+		fmt.Println("ERROR")
+		fmt.Println(err)
+		fmt.Println("-------------")
+		panic("Sorry, could not continue.")
+	}
 	for {
-		fmt.Println("What do you want to do?")
-		fmt.Println("1. Check balance")
-		fmt.Println("2. Deposit money")
-		fmt.Println("3. Withdraw money")
-		fmt.Println("4. Exit")
-
+		PresentOptions()
 		var choice int
 		fmt.Print("Enter your choice: ")
 		fmt.Scan(&choice)
@@ -25,9 +51,10 @@ func main() {
 			fmt.Scan(&deposit)
 			if deposit <= 0 {
 				fmt.Println("Invalid Amount! Please enter a valid amount.")
-				return
+				continue
 			}
 			accountBalance += deposit
+			updateBalance(accountBalance)
 			fmt.Println("Amount updated! new balance: ", accountBalance)
 		case 3:
 			fmt.Print("Your withdraw: ")
@@ -35,12 +62,14 @@ func main() {
 			fmt.Scan(&withdraw)
 			if withdraw > accountBalance {
 				fmt.Println("Withdrawl amount exceeded total amount", accountBalance)
-				return
+				continue
 			}
 			accountBalance -= withdraw
+			updateBalance(accountBalance)
 			fmt.Println("Amount updated! new balance: ", accountBalance)
 		default:
 			fmt.Println("Good bye!")
+			return
 		}
 	}
 	fmt.Println("Thanks for choosing our bank!")
