@@ -1,35 +1,16 @@
 package main
 
 import (
-	"errors"
 	"fmt"
-	"os"
-	"strconv"
+
+	"github.com/iamhimansu/golanguage/fileops"
 )
 
 var balanceFile = "balance.txt"
 
-func readFromFile() (float64, error) {
-	balance, err := os.ReadFile(balanceFile)
-	if err != nil {
-		return 1000, errors.New("Unable to read balance file")
-	}
-	balanceText := string(balance)
-	balanceFloat, err := strconv.ParseFloat(balanceText, 64)
-	if err != nil {
-		return 1000, errors.New("Unable to parse the stored balance.")
-	}
-	return balanceFloat, nil
-}
-
-func updateBalance(amount float64) {
-	amountString := fmt.Sprint(amount)
-	os.WriteFile("balance.txt", []byte(amountString), 0644)
-}
-
 func main() {
 	fmt.Println("Welcome to Go Bank!")
-	var accountBalance, err = readFromFile()
+	var accountBalance, err = fileops.ReadFloatFromFile(balanceFile)
 	if err != nil {
 		fmt.Println("ERROR")
 		fmt.Println(err)
@@ -54,7 +35,7 @@ func main() {
 				continue
 			}
 			accountBalance += deposit
-			updateBalance(accountBalance)
+			fileops.UpdateFloatValue(accountBalance, balanceFile)
 			fmt.Println("Amount updated! new balance: ", accountBalance)
 		case 3:
 			fmt.Print("Your withdraw: ")
@@ -65,7 +46,7 @@ func main() {
 				continue
 			}
 			accountBalance -= withdraw
-			updateBalance(accountBalance)
+			fileops.UpdateFloatValue(accountBalance, balanceFile)
 			fmt.Println("Amount updated! new balance: ", accountBalance)
 		default:
 			fmt.Println("Good bye!")
