@@ -8,7 +8,7 @@ type Product struct {
 	price float64
 }
 
-func practice() {
+func Practice() {
 	//1
 	hobbies := [3]string{"Music", "Watching Aeroplane", "Research"}
 	fmt.Println(hobbies)
